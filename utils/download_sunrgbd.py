@@ -10,7 +10,7 @@ from datasets import load_dataset
 from tqdm import tqdm
 
 # 1. Set your target output directory
-OUTPUT_DIR = os.path.join("..", "data", "raw",  "SUNRGBD_local")
+OUTPUT_DIR = os.path.join("data", "raw",  "SUNRGBD_local")
 # create the output directory if it doesn't exist
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 REMAP_TO_STRUCTSCAN = True  # Set False to keep all 37 original SUN RGB-D classes
@@ -62,4 +62,5 @@ def export_dataset():
     print(f"\nDone! Dataset saved locally at: {os.path.abspath(OUTPUT_DIR)}")
 
 if __name__ == "__main__":
+    print("Output directory:", os.path.abspath(OUTPUT_DIR))
     export_dataset()
