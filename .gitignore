@@ -6,3 +6,5 @@ data/raw/*
 notebooks/*.py
 
 __pycache__
+
+data/*.json
