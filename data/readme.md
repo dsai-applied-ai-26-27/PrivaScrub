@@ -9,7 +9,7 @@ Pre-processed data:
 * using this version in the project
 * Run 
     ```
-    python -m utils.download_sunrgbd
+    python -m scripts.download_sunrgbd
     ``` 
     from the project root to download it.
 

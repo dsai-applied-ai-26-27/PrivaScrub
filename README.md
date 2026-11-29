@@ -3,3 +3,102 @@
 **Team name** - Blur for Sure
 * Suzan Alsayek (University of Sarajevo)
 * Kanita Tafro (University of Sarajevo)
+
+## 📌 Project Overview
+
+PrivaScrub investigates whether location information remains recognisable after window views are blurred and then attacked with super-resolution enhancement. The core AI component is a **window segmentation model** trained on indoor room scenes, and the main experiment is an **enhancement attack** (Real-ESRGAN) evaluated via a human study. Metadata scrubbing is a small, non-AI add-on.
+
+---
+
+## 📂 Repository Structure
+
+```
+PrivaScrub/
+├── data/                           # Dataset instructions and split file
+│ ├── raw/                          # Downloaded datasets (git-ignored)
+│ ├── split.json                    # Locked train/val/test split (7,455 / 830 / 2,050)
+│ └── README.md                     # Data card and download instructions
+├── docs/                           # Weekly deliverables, proposals, and reports
+├── figs/                           # Figures and visualisations
+├── notebooks/                      # Data inspection and baseline notebooks
+│ ├── baseline_check.ipynb
+│ ├── cimwv_data_check.ipynb
+│ ├── structscan3d_data_check.ipynb
+│ └── sunrgbd_data_check.ipynb
+├── scripts/                        # Reproducible scripts
+│ └── create_split.py               # Generates data/split.json with fixed seed
+├── utils/                          # Helper utilities
+│ └── download_sunrgbd.py
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 🚀 First Steps
+
+### 1. Requirements
+
+Create and activate a virtual environment, then install dependencies:
+
+```bash
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Data Download
+The primary dataset is SUN RGB-D. Full dataset details and licenses are in [data/README.md](../data/readme.md).
+
+Pre-processed version (used in this project):
+
+```bash
+python -m utils.download_sunrgbd
+```
+
+Run this from the project root. It downloads the Hugging Face copy into `data/raw/SUNRGBD_local/` with `train/` and `test/` splits (RGB, mask, and depth).
+
+### 3. Generate the Locked Split
+After downloading the data, generate `data/split.json` by running
+
+```bash
+python -m scripts.create_split
+```
+---
+
+## 📄 Docs (`docs/`) – Deliverables by Week
+
+| File | Week | Purpose |
+| :--- | :--- | :--- |
+| `Applied_AI_Week_06_PrivaScrub.pdf` | Week 6 | Original literature matrix, data cards, and evaluation plan. |
+| `week07_feedback_fix.md` | Week 7 | Fixes for the Week 7 feedback: updated data cards (SUN RGB-D as primary, CIM-WV as evaluation), the 5-step pipeline chain, and the four-answer sheet. |
+| `Applied_AI_Week_06_PrivaScrub_FIXED.pdf` | Week 7 | Corrected version of the Week 6 handout, aligned with the repository. |
+| `Applied_AI_Week_08_PrivaScrub.pdf` | Week 8 | Four answers: baseline (bright-region threshold), scene-based split, primary metric (Location Recognizability Rate), and open risk (the "broken chain"). |
+
+
+---
+
+## 📓 Notebooks (`notebooks/`)
+
+| Notebook | Description |
+| :--- | :--- |
+| `sunrgbd_data_check.ipynb` | Loads SUN RGB-D, visualises RGB/mask pairs, checks class distribution, and records data-quality observations. |
+| `cimwv_data_check.ipynb` | Inspects CIM-WV window-view images and reverse-engineers the palette-indexed class IDs (Sky = 225, Building = 29, etc.). |
+| `structscan3d_data_check.ipynb` | Documents the discarded StructScan3D dataset (label inconsistency across scenes). |
+| `baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split and reports IoU. |
+
+---
+
+## 🛠️ Scripts (`scripts/`)
+
+| Script | Description |
+| :--- | :--- |
+| `create_split.py` | Groups images by scene/room ID (contiguous chunks) and outputs `data/split.json` with a fixed seed. |
+| `download_sunrgbd.py` | Downloads the Hugging Face SUN RGB-D copy into `data/raw/SUNRGBD_local/` with `train/` and `test/` folders. |
+
+---
+
+## 📜 License
+
+See the [`LICENSE`](LICENSE) file in the repository root.
