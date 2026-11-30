@@ -16,7 +16,6 @@ PrivaScrub investigates whether location information remains recognisable after 
 PrivaScrub/
 ├── data/                           # Dataset instructions and split file
 │ ├── raw/                          # Downloaded datasets (git-ignored)
-│ ├── split.json                    # Locked train/val/test split (7,455 / 830 / 2,050)
 │ └── README.md                     # Data card and download instructions
 ├── docs/                           # Weekly deliverables, proposals, and reports
 ├── figs/                           # Figures and visualisations
