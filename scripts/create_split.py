@@ -1,75 +1,73 @@
 import os
 import json
 import random
-from datasets import load_dataset
+import scipy.io
 from tqdm import tqdm
 
 # --- Paths ---
 DATASET_ROOT = os.path.join("data", "raw", "SUNRGBD_local")
+META_PATH = os.path.join("data", "raw", "SUNRGBDtoolbox", "Metadata", "SUNRGBDMeta.mat")
 OUTPUT_JSON = os.path.join("data", "split.json")
 
-# --- Target sizes ---
+# --- Target Sizes ---
 TARGET_TRAIN = 7457
 TARGET_VAL = 828
 TARGET_TEST = 2050
-# 7457+828+2050 = 10335 = 5285(og train split) + 5050(og test split)
 
 def create_split():
-    print("Loading Hugging Face dataset metadata (this may take a minute)...")
+    print("Loading official SUN RGB-D metadata...")
+    mat = scipy.io.loadmat(META_PATH)
+    meta_data = mat['SUNRGBDMeta'][0]
     
-    # Load just the metadata to extract the Scene IDs
-    ds_train = load_dataset("wyrx/SUNRGBD_seg", split="train")
-    ds_test = load_dataset("wyrx/SUNRGBD_seg", split="test")
+    # 1. Map Meta Index -> Real Room ID (Sequence Name)
+    index_to_room = {}
+    for idx, entry in enumerate(tqdm(meta_data, desc="Parsing Metadata")):
+        # The sequenceName looks like: 'SUNRGBD/kv2/kinect2data/000002_...'
+        # We just want the unique folder name as the Room ID
+        full_path = str(entry['sequenceName'][0])
+        room_id = full_path.split('/')[-1] 
+        index_to_room[idx] = room_id
 
-    # Check for the scene/room identifier column
-    train_scenes = ds_train['scene'] if 'scene' in ds_train.column_names else None
-    test_scenes = ds_test['scene'] if 'scene' in ds_test.column_names else None
-
-    if train_scenes is None or test_scenes is None:
-        print("⚠️ WARNING: No explicit 'scene' column found in Hugging Face dataset.")
-        print("Falling back to contiguous chunk grouping (assuming ~10 images per room).")
-        train_scenes = [i // 10 for i in range(len(ds_train))]
-        test_scenes = [i // 10 for i in range(len(ds_test))]
-
-    # Map Scene ID -> List of local filenames
+    # 2. Map Room ID -> List of Hugging Face filenames
     scene_to_images = {}
     
-    # Process original train split
-    for idx, scene_id in enumerate(tqdm(train_scenes, desc="Mapping Train")):
+    # We assume Hugging Face index 0 corresponds to Meta index 0, etc.
+    # HF Train has 5285 images
+    for idx in range(5285):
         fname = f"train/{idx:05d}.jpg"
-        if scene_id not in scene_to_images:
-            scene_to_images[scene_id] = []
-        scene_to_images[scene_id].append(fname)
-
-    # Process original test split
-    for idx, scene_id in enumerate(tqdm(test_scenes, desc="Mapping Test")):
+        room = index_to_room.get(idx, "unknown")
+        scene_to_images.setdefault(room, []).append(fname)
+        
+    # HF Test has 5050 images (offset by 5285)
+    for idx in range(5050):
         fname = f"test/{idx:05d}.jpg"
-        if scene_id not in scene_to_images:
-            scene_to_images[scene_id] = []
-        scene_to_images[scene_id].append(fname)
+        meta_idx = idx + 5285
+        room = index_to_room.get(meta_idx, "unknown")
+        scene_to_images.setdefault(room, []).append(fname)
 
-    # Shuffle scenes with fixed seed
-    unique_scenes = list(scene_to_images.keys())
+    print(f"\nTotal unique rooms found: {len(scene_to_images)}")
+
+    # 3. Shuffle rooms (not images!) with fixed seed
+    unique_rooms = list(scene_to_images.keys())
     random.seed(19)
-    random.shuffle(unique_scenes)
+    random.shuffle(unique_rooms)
 
-    # Sort scenes by size descending to pack them more efficiently
-    unique_scenes.sort(key=lambda s: len(scene_to_images[s]), reverse=True)
+    # Sort rooms by size descending to pack them efficiently into splits
+    unique_rooms.sort(key=lambda r: len(scene_to_images[r]), reverse=True)
 
     split = {"train": [], "val": [], "test": []}
     current_train, current_val, current_test = 0, 0, 0
 
-    print("Assigning scenes to splits...")
-    for scene in unique_scenes:
-        images = scene_to_images[scene]
+    print("Assigning REAL rooms to splits...")
+    for room in unique_rooms:
+        images = scene_to_images[room]
         num_images = len(images)
 
-        # Ratios to balance the filling
+        # Assign to the bucket that is furthest behind its target
         test_ratio = current_test / TARGET_TEST
         val_ratio = current_val / TARGET_VAL
         train_ratio = current_train / TARGET_TRAIN
 
-        # Assign to the bucket that is furthest behind its target
         if test_ratio <= val_ratio and test_ratio <= train_ratio and current_test + num_images <= TARGET_TEST + 50:
             split["test"].extend(images)
             current_test += num_images
@@ -80,7 +78,7 @@ def create_split():
             split["train"].extend(images)
             current_train += num_images
 
-    print("\n--- Final Split Sizes ---")
+    print("\n--- Final Split Sizes (Using REAL Room IDs) ---")
     print(f"Train: {len(split['train'])} (Target: {TARGET_TRAIN})")
     print(f"Val:   {len(split['val'])} (Target: {TARGET_VAL})")
     print(f"Test:  {len(split['test'])} (Target: {TARGET_TEST})")
@@ -89,7 +87,7 @@ def create_split():
     os.makedirs(os.path.dirname(OUTPUT_JSON), exist_ok=True)
     with open(OUTPUT_JSON, 'w') as f:
         json.dump(split, f, indent=4)
-    print(f"\n✅ Saved locked split to: {os.path.abspath(OUTPUT_JSON)}")
+    print(f"\n✅ Saved locked split to: {OUTPUT_JSON}")
 
 if __name__ == "__main__":
     create_split()

@@ -8,3 +8,4 @@ notebooks/*.py
 __pycache__
 
 data/*.json
+!data/split.json
