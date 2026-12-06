@@ -65,6 +65,28 @@ After downloading the data, generate `data/split.json` by running
 python -m scripts.create_split
 ```
 ---
+### 4. Shared Preprocessing
+
+The Bright-Region Threshold baseline and the proposed U-Net
+model will use the same data preparation and evaluation protocol:
+
+- SUN RGB-D as the primary dataset.
+- The predefined split in `data/split.json`.
+- 7457 training, 828 validation and 2050 test images.
+- RGB images and their corresponding segmentation masks.
+- Binary window masks derived from the original Hugging Face
+  window class (ID 8), where 0 represents background and 1
+  represents window.
+- No data augmentation during validation.
+- IoU evaluation at the original image resolution.
+
+Grayscale conversion and brightness thresholding are specific
+to the baseline. Any resizing and normalization required by
+U-Net will be model-specific. Predictions will be restored to
+the original image resolution before evaluation.
+
+Both methods will be compared using the same validation images
+and ground truth masks.
 
 ## 📄 Docs (`docs/`) – Deliverables by Week
 
