@@ -25,7 +25,6 @@ This document outlines the specific changes made to the project based on the Wee
 **Baseline Check verdict:**
 *   **The Result:** The Bright-Region Threshold baseline runs end-to-end on the 828 locked validation images without errors. However, the **Window IoU is extremely low** on SUN RGB-D (near 0.0 for many images).
 *   **Look at the Errors:** The baseline fundamentally fails because it highlights the brightest pixels in the room. In many indoor scenes, it creates massive bounding boxes over bright ceilings, white walls, or bright floor reflections rather than the actual window. (ADE20K yielded slightly better results due to the presence of bright skies in outdoor scenes, but remains highly inaccurate).
-*   **Verdict:** **Passes (as a baseline).** The baseline is intentionally simple and now demonstrably proven to be ineffective. This incredibly poor IoU establishes a strong mathematical floor, proving that a deep learning U-Net is strictly necessary to accurately segment windows in complex indoor environments.
 
 ## 6. The Broken Chain (Composite Pipeline Proof)
 *   **Feedback (Week 8):** The U-Net is trained on SUN RGB-D (rooms), but the attack evaluates CIM-WV (views). The two parts never touch.

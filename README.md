@@ -64,6 +64,13 @@ After downloading the data, generate `data/split.json` by running
 ```bash
 python -m scripts.create_split
 ```
+
+* ***Note: We provided the data/split.json so it's easier to run.*** However, to *create* the `data/split.json`, you need to first download `SUNRGBDtoolbox.zip` and unzip it into `data/raw/`. Download the toolbox from Princeton by running:
+
+    ```bash
+    curl -O https://rgbd.cs.princeton.edu/data/SUNRGBDtoolbox.zip
+    ```
+
 ---
 ### 4. Shared Preprocessing
 
@@ -93,12 +100,12 @@ and ground truth masks.
 | File | Week | Purpose |
 | :--- | :--- | :--- |
 | `Applied_AI_Week_06_PrivaScrub.pdf` | Week 6 | Original literature matrix, data cards, and evaluation plan. |
-| `week07_feedback_fix.md` | Week 7 | Fixes for the Week 7 feedback: updated data cards (SUN RGB-D as primary, CIM-WV as evaluation), the 5-step pipeline chain, and the four-answer sheet. |
+| `week07_fix.md` | Week 7 | Fixes for the Week 7 feedback: updated data cards (SUN RGB-D as primary, CIM-WV as evaluation), the 5-step pipeline chain, and the four-answer sheet. |
 | `Applied_AI_Week_06_PrivaScrub_FIXED.pdf` | Week 7 | Corrected version of the Week 6 handout, aligned with the repository. |
 | `Applied_AI_Week_08_PrivaScrub.pdf` | Week 8 | Four answers: baseline (bright-region threshold), scene-based split, primary metric (Location Recognizability Rate), and open risk (the "broken chain"). |
 | `Applied_AI_Week_08_PrivaScrub_FIXED.pdf` | Week 9 | Corrected version of the Week 8 handout, aligned with the repository. |
-| `week09_feedback_fix.md` | Week 9 | Fixes for the Week 9 feedback: reviewed the data split from last weekupdated ADE20k licence, fixed 4-AFC in week 6 handout. |
-| `Applied_AI_Week_10_Baseline_Check_PrivaScrub.pdf` | Week 9 | Baseline check verdict. |
+| `week09_fix.md` | Week 9 | Fixes for the Week 9 feedback: reviewed the data split from last weekupdated ADE20k licence, fixed 4-AFC in week 6 handout. |
+| `Applied_AI_Week_10_Baseline_Check_PrivaScrub.pdf` | Week 9 | Bright-Region Threshold baseline check verdict. |
 
 ---
 
@@ -106,11 +113,14 @@ and ground truth masks.
 
 | Notebook | Description |
 | :--- | :--- |
+| `ade20k_data_check.ipynb` | Loads the backup dataset ADE20K, inspects labels and class distribution. |
 | `sunrgbd_data_check.ipynb` | Loads SUN RGB-D, visualises RGB/mask pairs, checks class distribution, and records data-quality observations. |
 | `cimwv_data_check.ipynb` | Inspects CIM-WV window-view images and reverse-engineers the palette-indexed class IDs (Sky = 225, Building = 29, etc.). |
 | `structscan3d_data_check.ipynb` | Documents the discarded StructScan3D dataset (label inconsistency across scenes). |
 | `sunrgbd_baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split of SUN RGB-D and reports IoU. |
 | `ade20k_baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split of ADE20K and reports IoU. |
+| `baseline_check.ipynb` | Empty placeholder. |
+| `composite_pipeline.ipynb` | Checks the "broken chain" from 2 weeks ago using SUN RGB-D and CIM-WV. Produces `figs/composite_chain_proof.png`. |
 
 ---
 
