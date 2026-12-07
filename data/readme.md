@@ -21,7 +21,7 @@ Raw data (original source):
     curl -O https://rgbd.cs.princeton.edu/data/SUNRGBD.zip
     ```
     ```
-    curl -O https://rgbd.cs.princeton.edu/data/SUNRGBDtoolbox.zi
+    curl -O https://rgbd.cs.princeton.edu/data/SUNRGBDtoolbox.zip
     ```
 
 The dataset is publicly available for **non-commercial academic research**. If you use this dataset in your research, cite the CVPR 2015 paper (Song et al.)
@@ -40,7 +40,7 @@ The dataset is publicly available for **non-commercial academic research**. If y
 
 * Official Github repo [here](https://github.com/CSAILVision/ADE20K) but it only includes sample data and links to the access website.
 
-* The access website doesn't work *(and it seems to be a problem brought up by multiple people)* so we take the data source from [HuggingFace](https://huggingface.co/datasets/1aurent/ADE20K). License: **Creative Commons BSD-3 License Agreement**
+* The access website doesn't work *(and it seems to be a problem brought up by multiple people)* so we take the data source from [HuggingFace](https://huggingface.co/datasets/1aurent/ADE20K). License: **BSD-3-Clause License**
 
 **Citation:**
 

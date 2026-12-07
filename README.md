@@ -96,7 +96,9 @@ and ground truth masks.
 | `week07_feedback_fix.md` | Week 7 | Fixes for the Week 7 feedback: updated data cards (SUN RGB-D as primary, CIM-WV as evaluation), the 5-step pipeline chain, and the four-answer sheet. |
 | `Applied_AI_Week_06_PrivaScrub_FIXED.pdf` | Week 7 | Corrected version of the Week 6 handout, aligned with the repository. |
 | `Applied_AI_Week_08_PrivaScrub.pdf` | Week 8 | Four answers: baseline (bright-region threshold), scene-based split, primary metric (Location Recognizability Rate), and open risk (the "broken chain"). |
-
+| `Applied_AI_Week_08_PrivaScrub_FIXED.pdf` | Week 9 | Corrected version of the Week 8 handout, aligned with the repository. |
+| `week09_feedback_fix.md` | Week 9 | Fixes for the Week 9 feedback: reviewed the data split from last weekupdated ADE20k licence, fixed 4-AFC in week 6 handout. |
+| `Applied_AI_Week_10_Baseline_Check_PrivaScrub.pdf` | Week 9 | Baseline check verdict. |
 
 ---
 
@@ -107,7 +109,8 @@ and ground truth masks.
 | `sunrgbd_data_check.ipynb` | Loads SUN RGB-D, visualises RGB/mask pairs, checks class distribution, and records data-quality observations. |
 | `cimwv_data_check.ipynb` | Inspects CIM-WV window-view images and reverse-engineers the palette-indexed class IDs (Sky = 225, Building = 29, etc.). |
 | `structscan3d_data_check.ipynb` | Documents the discarded StructScan3D dataset (label inconsistency across scenes). |
-| `baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split and reports IoU. |
+| `sunrgbd_baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split of SUN RGB-D and reports IoU. |
+| `ade20k_baseline_check.ipynb` | Implements the Bright-Region Threshold baseline on the validation split of ADE20K and reports IoU. |
 
 ---
 
