@@ -16,21 +16,34 @@ PrivaScrub investigates whether location information remains recognisable after 
 PrivaScrub/
 ├── data/                           # Dataset instructions and split file
 │ ├── raw/                          # Downloaded datasets (git-ignored)
+│ ├── split.json                    # Locked data split file (for SUN RGB-D)
 │ └── README.md                     # Data card and download instructions
-├── docs/                           # Weekly deliverables, proposals, and reports
+│
+├── docs/                           # Weekly deliverables and reports (listed in table below)
+│
 ├── figs/                           # Figures and visualisations
+│
 ├── notebooks/                      # Data inspection and baseline notebooks
-│ ├── baseline_check.ipynb
+│ ├── ade20k_baseline_check.ipynb
+│ ├── ade20k_data_check.ipynb
+│ ├── baseline_check.ipynb          # empty
 │ ├── cimwv_data_check.ipynb
+│ ├── composite_pipeline.ipynb
 │ ├── structscan3d_data_check.ipynb
+│ ├── sunrgbd_baseline_check.ipynb
 │ └── sunrgbd_data_check.ipynb
+│
 ├── scripts/                        # Reproducible scripts
+│ ├── download_sunrgbd.py           # Script to download the HF version of the dataset
 │ └── create_split.py               # Generates data/split.json with fixed seed
+│
 ├── utils/                          # Helper utilities
-│ └── download_sunrgbd.py
+│ └── read_sunrgbd_metadata.py
+│
 ├── .gitignore
 ├── LICENSE
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ---
