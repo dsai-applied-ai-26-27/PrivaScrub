@@ -17,7 +17,7 @@ PrivaScrub/
 ├── data/                           # Dataset instructions and split file
 │ ├── raw/                          # Downloaded datasets (git-ignored)
 │ ├── split.json                    # Locked data split file (for SUN RGB-D)
-│ └── README.md                     # Data card and download instructions
+│ └── readme.md                     # Data card and download instructions
 │
 ├── docs/                           # Weekly deliverables and reports (listed in table below)
 │
@@ -38,7 +38,6 @@ PrivaScrub/
 │ └── create_split.py               # Generates data/split.json with fixed seed
 │
 ├── utils/                          # Helper utilities
-│ └── read_sunrgbd_metadata.py
 │
 ├── .gitignore
 ├── LICENSE
@@ -117,8 +116,10 @@ and ground truth masks.
 | `Applied_AI_Week_06_PrivaScrub_FIXED.pdf` | Week 7 | Corrected version of the Week 6 handout, aligned with the repository. |
 | `Applied_AI_Week_08_PrivaScrub.pdf` | Week 8 | Four answers: baseline (bright-region threshold), scene-based split, primary metric (Location Recognizability Rate), and open risk (the "broken chain"). |
 | `Applied_AI_Week_08_PrivaScrub_FIXED.pdf` | Week 9 | Corrected version of the Week 8 handout, aligned with the repository. |
-| `week09_fix.md` | Week 9 | Fixes for the Week 9 feedback: reviewed the data split from last weekupdated ADE20k licence, fixed 4-AFC in week 6 handout. |
+| `week09_fix.md` | Week 9 | Fixes for the Week 9 feedback: reviewed the data split from last week updated ADE20k licence, fixed 4-AFC in week 6 handout. |
 | `Applied_AI_Week_10_Baseline_Check_PrivaScrub.pdf` | Week 9 | Bright-Region Threshold baseline check verdict. |
+| `Applied_AI_Week_11_PrivaScrub.pdf` | Week 11 | Required comparison file |
+| `week11_fix.md` | Week 11 | Fixes for the Week 11: fixed the data leak, image-to-sequence correspondence verified |
 
 ---
 
