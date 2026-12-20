@@ -29,3 +29,6 @@ ExifRead
 # Utilities
 tqdm
 jupyter
+
+# Metrics
+scikit-learn
