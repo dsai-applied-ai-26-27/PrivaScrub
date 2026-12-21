@@ -172,5 +172,5 @@ Validation set size is 828; at most ~13 val images (val room reduction) could be
 | `allsplit.mat` used as informational reference | ✅ Done |
 | Unmapped images | ✅ 0 |
 | Official split is room-disjoint (`alltrain ∩ alltest = ∅`) | ✅ Verified |
-| Baseline re-run on new val split | ⏳ Pending |
+| Baseline re-run on new val split | ✅ Done |
 | Week 11 comparison file updated | ⏳ Pending |
